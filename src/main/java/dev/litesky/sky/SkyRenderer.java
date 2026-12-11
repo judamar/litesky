@@ -89,25 +89,31 @@ public final class SkyRenderer {
 		}
 	}
 
-	/** Six faces, each a cell of the 3x2 atlas, oriented like the vanilla End sky box. */
+	/**
+	 * Corners (TL, BL, BR, TR) per atlas cell as seen from inside the cube. Cell order is OptiFine's:
+	 * bottom, top, north / east, south, west. Sides are upright; cap rotation follows the usual cross layout.
+	 */
+	private static final int[][] FACES = {
+		{-1, -1, -1, -1, -1, 1, 1, -1, 1, 1, -1, -1},   // bottom
+		{-1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1},       // top
+		{-1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1},   // north
+		{1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1},       // east
+		{1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1},       // south
+		{-1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1},   // west
+	};
+
 	private static void drawCube() {
 		Tessellator t = Tessellator.getInstance();
 		BufferBuilder buf = t.getBuffer();
 		for (int i = 0; i < 6; i++) {
-			GlStateManager.pushMatrix();
-			if (i == 1) GlStateManager.rotate(90f, 1f, 0f, 0f);
-			if (i == 2) GlStateManager.rotate(-90f, 1f, 0f, 0f);
-			if (i == 3) GlStateManager.rotate(180f, 1f, 0f, 0f);
-			if (i == 4) GlStateManager.rotate(90f, 0f, 0f, 1f);
-			if (i == 5) GlStateManager.rotate(-90f, 0f, 0f, 1f);
 			double u0 = (i % 3) / 3.0, u1 = u0 + 1.0 / 3.0, v0 = (i / 3) / 2.0, v1 = v0 + 0.5;
+			int[] c = FACES[i];
 			buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
-			buf.pos(-100, -100, -100).tex(u0, v0).endVertex();
-			buf.pos(-100, -100, 100).tex(u0, v1).endVertex();
-			buf.pos(100, -100, 100).tex(u1, v1).endVertex();
-			buf.pos(100, -100, -100).tex(u1, v0).endVertex();
+			buf.pos(c[0] * 100, c[1] * 100, c[2] * 100).tex(u0, v0).endVertex();
+			buf.pos(c[3] * 100, c[4] * 100, c[5] * 100).tex(u0, v1).endVertex();
+			buf.pos(c[6] * 100, c[7] * 100, c[8] * 100).tex(u1, v1).endVertex();
+			buf.pos(c[9] * 100, c[10] * 100, c[11] * 100).tex(u1, v0).endVertex();
 			t.draw();
-			GlStateManager.popMatrix();
 		}
 	}
 }

@@ -24,7 +24,13 @@ public final class FadeCalc {
 			return 1f;
 		}
 		int outEnd = rel(l.endFadeOut, l.startFadeIn);
-		int outStart = l.startFadeOut < 0 ? outEnd : rel(l.startFadeOut, l.startFadeIn);
+		int outStart;
+		if (l.startFadeOut >= 0) {
+			outStart = rel(l.startFadeOut, l.startFadeIn);
+		} else {
+			// OptiFine default: the fade-out lasts as long as the fade-in, and starts at least one fade-in after it ended
+			outStart = Math.min(outEnd, Math.max(2 * inDur, outEnd - inDur));
+		}
 		if (t >= outEnd) {
 			return 0f;
 		}

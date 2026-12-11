@@ -42,4 +42,13 @@ public class FadeCalcTest {
 		assertEquals(1f, FadeCalc.alpha(l, 0), 1e-4);
 		assertEquals(1f, FadeCalc.alpha(l, 13000), 1e-4);
 	}
+
+	@Test
+	public void missingStartFadeOutFadesLikeOptiFine() {
+		// sky5 of the pack: in 19:30-19:50, out ends 4:40, no startFadeOut -> fade-out lasts as long as the fade-in
+		SkyLayer l = layer("19:30", "19:50", null, "4:40");
+		assertEquals(1f, FadeCalc.alpha(l, 21500), 1e-4);
+		assertEquals(0.5f, FadeCalc.alpha(l, 22500), 2e-2);
+		assertEquals(0f, FadeCalc.alpha(l, 22700), 1e-4);
+	}
 }
