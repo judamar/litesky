@@ -38,12 +38,21 @@ public class LiteSkyConfigTest {
 	}
 
 	@Test
-	public void rotationAppliesOnlyToConfiguredSources() {
-		LiteSkyConfig.rotatedSources = new String[]{"starfield", "cloud1"};
+	public void rotationSkipsOnlyFixedSources() {
+		LiteSkyConfig.fixedSources = new String[]{"sunflare"};
 		assertTrue(LiteSkyConfig.isRotated("starfield03.png"));
 		assertTrue(LiteSkyConfig.isRotated("Cloud1.png"));
+		assertTrue(LiteSkyConfig.isRotated("cloud2.png")); // yellow Milky Way of the sunset: must turn with the others
 		assertFalse(LiteSkyConfig.isRotated("sky_sunflare.png"));
-		assertFalse(LiteSkyConfig.isRotated("cloud2.png"));
+	}
+
+	@Test
+	public void oldConfigWithRotatedSourcesStillLoads() throws Exception {
+		File f = File.createTempFile("litesky", ".json");
+		Files.write(f.toPath(), "{\"rotX\":60,\"rotatedSources\":[\"starfield\",\"cloud1\"]}".getBytes("UTF-8"));
+		LiteSkyConfig.load(f);
+		assertEquals(60, LiteSkyConfig.rotX);
+		assertTrue(LiteSkyConfig.isRotated("cloud2.png"));
 	}
 
 	@Test
