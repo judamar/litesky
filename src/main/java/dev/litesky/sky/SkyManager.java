@@ -1,5 +1,9 @@
 package dev.litesky.sky;
 
+import dev.litesky.mixins.ITextureManager;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.ITextureObject;
+import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
@@ -10,6 +14,7 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
@@ -51,7 +56,44 @@ public class SkyManager implements IResourceManagerReloadListener {
 				LOG.warn("Skipping sky layer {} ({}): {}", n, props, e.toString());
 			}
 		}
-		layers = Collections.unmodifiableList(out);
+		List<SkyLayer> fresh = Collections.unmodifiableList(out);
+		List<ResourceLocation> stale = stale(layers, fresh);
+		layers = fresh;
+		releaseTextures(stale);
 		LOG.info("Loaded {} sky layers", out.size());
+	}
+
+	/** Textures used by the old layers that the new layers no longer reference. */
+	static List<ResourceLocation> stale(List<SkyLayer> old, List<SkyLayer> fresh) {
+		LinkedHashSet<ResourceLocation> gone = new LinkedHashSet<>();
+		for (SkyLayer l : old) {
+			gone.add(l.texture);
+		}
+		for (SkyLayer l : fresh) {
+			gone.remove(l.texture);
+		}
+		return new ArrayList<>(gone);
+	}
+
+	/**
+	 * Vanilla keeps every texture ever bound in its map and re-uploads all of them on each reload,
+	 * so a layer dropped by a pack switch would hold its VRAM until the game exits.
+	 */
+	private static void releaseTextures(List<ResourceLocation> stale) {
+		if (stale.isEmpty()) {
+			return;
+		}
+		try {
+			java.util.Map<ResourceLocation, ITextureObject> map =
+					((ITextureManager) Minecraft.getMinecraft().getTextureManager()).getMapTextureObjects();
+			for (ResourceLocation loc : stale) {
+				ITextureObject t = map.remove(loc);
+				if (t != null && t != TextureUtil.MISSING_TEXTURE) {
+					TextureUtil.deleteTexture(t.getGlTextureId());
+				}
+			}
+		} catch (RuntimeException | LinkageError e) {
+			LOG.warn("Could not release old sky textures: {}", e.toString());
+		}
 	}
 }
