@@ -10,4 +10,6 @@ public final class SkyLayer {
 	public int startFadeIn = -1, endFadeIn = -1, startFadeOut = -1, endFadeOut = -1;
 	/** Set by SkyManager once the texture is resolved. */
 	public ResourceLocation texture;
+	/** Set by the renderer when Minecraft could not decode the texture; the layer is then skipped. */
+	public volatile boolean broken;
 }

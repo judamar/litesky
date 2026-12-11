@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.texture.TextureUtil;
+import org.apache.logging.log4j.LogManager;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.multiplayer.WorldClient;
 import org.lwjgl.opengl.GL11;
@@ -32,11 +34,20 @@ public final class SkyRenderer {
 		GlStateManager.enableBlend();
 
 		for (SkyLayer l : layers) {
+			if (l.broken) {
+				continue;
+			}
 			float a = FadeCalc.alpha(l, time) * weather;
 			if (a <= 0.001f) {
 				continue;
 			}
 			mc.getTextureManager().bindTexture(l.texture);
+			// A texture that fails to decode becomes the magenta missing texture; drawing that wrecks the sky.
+			if (mc.getTextureManager().getTexture(l.texture) == TextureUtil.MISSING_TEXTURE) {
+				l.broken = true;
+				LogManager.getLogger("LiteSky").warn("Skipping sky layer, texture could not be decoded: {}", l.texture);
+				continue;
+			}
 			applyBlend(l.blend, a);
 			GlStateManager.pushMatrix();
 			if (l.rotate) {
