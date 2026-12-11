@@ -11,12 +11,18 @@ public class LiteSkyConfig {
 	public static boolean enabled = true;
 	/** 0..1, multiplies every layer's alpha. */
 	public static float opacity = 1f;
+	/** Extra rotation in degrees (0-355) applied to the Milky Way layers, so its bright core need not sit on the rotation axis. */
+	public static int rotX, rotY, rotZ;
+	/** Layers whose source file name contains one of these (case-insensitive) get the extra rotation. */
+	public static String[] rotatedSources = {"starfield", "cloud1"};
 
 	private static final Gson GSON = new Gson();
 
 	private static class Data {
 		boolean enabled = true;
 		float opacity = 1f;
+		int rotX, rotY, rotZ;
+		String[] rotatedSources = {"starfield", "cloud1"};
 	}
 
 	public static void load(File f) {
@@ -31,16 +37,34 @@ public class LiteSkyConfig {
 		}
 		enabled = d.enabled;
 		opacity = Math.max(0f, Math.min(1f, d.opacity));
+		rotX = Math.floorMod(d.rotX, 360);
+		rotY = Math.floorMod(d.rotY, 360);
+		rotZ = Math.floorMod(d.rotZ, 360);
+		rotatedSources = d.rotatedSources == null ? new String[0] : d.rotatedSources;
 	}
 
 	public static void save(File f) {
 		Data d = new Data();
 		d.enabled = enabled;
 		d.opacity = opacity;
+		d.rotX = rotX;
+		d.rotY = rotY;
+		d.rotZ = rotZ;
+		d.rotatedSources = rotatedSources;
 		try {
 			Files.write(f.toPath(), GSON.toJson(d).getBytes(StandardCharsets.UTF_8));
 		} catch (IOException e) {
 			// config is non-critical; keep running with the in-memory values
 		}
+	}
+
+	public static boolean isRotated(String source) {
+		String lower = source.toLowerCase(java.util.Locale.ROOT);
+		for (String k : rotatedSources) {
+			if (k != null && !k.isEmpty() && lower.contains(k.toLowerCase(java.util.Locale.ROOT))) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

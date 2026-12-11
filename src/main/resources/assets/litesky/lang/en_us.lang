@@ -1,0 +1,11 @@
+litesky.options.page=LiteSky
+litesky.options.enabled.name=Custom skies
+litesky.options.enabled.tooltip=Draw the sky layers from the active resource pack.
+litesky.options.opacity.name=Opacity
+litesky.options.opacity.tooltip=Multiplies the opacity of every sky layer.
+litesky.options.rot_x.name=Milky Way rotation X
+litesky.options.rot_x.tooltip=Turns the Milky Way texture around the east-west axis, to move its bright core off the rotation axis.
+litesky.options.rot_y.name=Milky Way rotation Y
+litesky.options.rot_y.tooltip=Turns the Milky Way texture around the vertical axis.
+litesky.options.rot_z.name=Milky Way rotation Z
+litesky.options.rot_z.tooltip=Turns the Milky Way texture around the north-south axis.

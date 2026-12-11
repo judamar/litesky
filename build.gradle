@@ -49,6 +49,14 @@ jar {
 	from litemod.outputs
 }
 
+sourceSets {
+	// Compile-only copy of LiteOptimizer's Sodium options API; LiteOptimizer provides it at runtime.
+	litestub
+}
+def baseClasspath = sourceSets.main.compileClasspath
+sourceSets.litestub.compileClasspath = baseClasspath
+sourceSets.main.compileClasspath = baseClasspath + sourceSets.litestub.output
+
 repositories {
 	mavenCentral()
 }

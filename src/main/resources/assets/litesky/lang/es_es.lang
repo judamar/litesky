@@ -1,0 +1,11 @@
+litesky.options.page=LiteSky
+litesky.options.enabled.name=Cielos personalizados
+litesky.options.enabled.tooltip=Dibuja las capas de cielo del resource pack activo.
+litesky.options.opacity.name=Opacidad
+litesky.options.opacity.tooltip=Multiplica la opacidad de todas las capas de cielo.
+litesky.options.rot_x.name=Giro de la Vía Láctea X
+litesky.options.rot_x.tooltip=Gira la textura de la Vía Láctea sobre el eje este-oeste, para sacar su núcleo brillante del eje de rotación.
+litesky.options.rot_y.name=Giro de la Vía Láctea Y
+litesky.options.rot_y.tooltip=Gira la textura de la Vía Láctea sobre el eje vertical.
+litesky.options.rot_z.name=Giro de la Vía Láctea Z
+litesky.options.rot_z.tooltip=Gira la textura de la Vía Láctea sobre el eje norte-sur.
