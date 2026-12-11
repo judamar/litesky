@@ -1,0 +1,2 @@
+Compile-only API stubs copied from LiteOptimizer (c) 2026 froyln, LGPL-3.0: https://github.com/froyln/LiteOptimizer
+Not shipped in the LiteSky jar.
