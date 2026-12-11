@@ -1,3 +1,3 @@
 package dev.litesky.sky;
 
-public enum Blend { ADD, SCREEN, REPLACE, ALPHA }
+public enum Blend { REPLACE, ALPHA, ADD, SUBTRACT, MULTIPLY, DODGE, BURN, SCREEN, OVERLAY }

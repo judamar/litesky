@@ -58,6 +58,14 @@ public class SkyLayerParserTest {
 	}
 
 	@Test
+	public void burnBlendParses() {
+		Properties p = new Properties();
+		p.setProperty("source", "a.png");
+		p.setProperty("blend", "burn");
+		assertEquals(Blend.BURN, SkyLayerParser.parse(p).blend);
+	}
+
+	@Test
 	public void unknownBlendIsAlpha() {
 		Properties p = new Properties();
 		p.setProperty("source", "a.png");
