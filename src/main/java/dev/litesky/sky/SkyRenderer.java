@@ -122,15 +122,15 @@ public final class SkyRenderer {
 	private static void drawCube() {
 		Tessellator t = Tessellator.getInstance();
 		BufferBuilder buf = t.getBuffer();
+		buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
 		for (int i = 0; i < 6; i++) {
 			double u0 = (i % 3) / 3.0, u1 = u0 + 1.0 / 3.0, v0 = (i / 3) / 2.0, v1 = v0 + 0.5;
 			int[] c = FACES[i];
-			buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
 			buf.pos(c[0] * 100, c[1] * 100, c[2] * 100).tex(u0, v0).endVertex();
 			buf.pos(c[3] * 100, c[4] * 100, c[5] * 100).tex(u0, v1).endVertex();
 			buf.pos(c[6] * 100, c[7] * 100, c[8] * 100).tex(u1, v1).endVertex();
 			buf.pos(c[9] * 100, c[10] * 100, c[11] * 100).tex(u1, v0).endVertex();
-			t.draw();
 		}
+		t.draw();
 	}
 }
