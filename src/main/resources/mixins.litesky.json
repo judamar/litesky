@@ -1,0 +1,8 @@
+{
+	"package": "dev.litesky.mixins",
+	"refmap": "mixins.litesky.refmap.json",
+	"minVersion": "0.7.3",
+	"compatibilityLevel": "JAVA_8",
+	"mixins": [],
+	"client": []
+}

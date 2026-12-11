@@ -1,0 +1,67 @@
+buildscript {
+	repositories {
+		mavenCentral()
+		maven { url = "https://maven.minecraftforge.net" }
+		maven { url = "https://repo.spongepowered.org/repository/maven-public" }
+	}
+	dependencies {
+		classpath "net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT"
+		classpath "org.spongepowered:mixingradle:0.6-SNAPSHOT"
+	}
+}
+
+apply plugin: "net.minecraftforge.gradle.liteloader"
+apply plugin: "org.spongepowered.mixin"
+
+version = '1.0.0'
+def mcVersion = '1.12.2'
+def modName = 'LiteSky'
+def modId = modName.toLowerCase()
+group = "dev.litesky"
+
+minecraft {
+	version = mcVersion.toString()
+	mappings = 'stable_39'
+	runDir = 'run'
+	makeObfSourceJar = false
+
+	replace "@VERSION@", project.version.toString()
+	replace "@NAME@", modName.toString()
+}
+
+mixin {
+	defaultObfuscationEnv notch
+	add sourceSets.main, "mixins.${modId}.refmap.json"
+}
+
+litemod.json {
+	author = "judamar".toString()
+	name = modName
+	displayName = modName
+	mcversion = mcVersion
+	description = "Custom skies from the resource pack."
+	mixinConfigs += "mixins.${modId}.json".toString()
+}
+
+jar {
+	classifier = ''
+	baseName = "$modName-$mcVersion"
+	from litemod.outputs
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	testCompile "junit:junit:4.13.2"
+}
+
+compileJava {
+	sourceCompatibility = '1.8'
+	targetCompatibility = '1.8'
+}
+
+runClient {
+	jvmArgs "-Dmixin.debug=true"
+}
