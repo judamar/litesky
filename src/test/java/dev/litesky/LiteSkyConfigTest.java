@@ -42,7 +42,7 @@ public class LiteSkyConfigTest {
 		LiteSkyConfig.fixedSources = new String[]{"sunflare"};
 		assertTrue(LiteSkyConfig.isRotated("starfield03.png"));
 		assertTrue(LiteSkyConfig.isRotated("Cloud1.png"));
-		assertTrue(LiteSkyConfig.isRotated("cloud2.png")); // yellow Milky Way of the sunset: must turn with the others
+		assertTrue(LiteSkyConfig.isRotated("cloud2.png")); // sunset layer: must turn with the others
 		assertFalse(LiteSkyConfig.isRotated("sky_sunflare.png"));
 	}
 

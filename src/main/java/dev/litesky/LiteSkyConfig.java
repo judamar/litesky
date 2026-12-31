@@ -11,7 +11,7 @@ public class LiteSkyConfig {
 	public static boolean enabled = true;
 	/** 0..1, multiplies every layer's alpha. */
 	public static float opacity = 1f;
-	/** Extra rotation in degrees (0-355) applied to the Milky Way layers, so its bright core need not sit on the rotation axis. */
+	/** Extra rotation in degrees (0-355) applied to the rotating sky layers, so a bright spot need not sit on the rotation axis. */
 	public static int rotX, rotY, rotZ;
 	/** Layers whose source file name contains one of these (case-insensitive) keep their position: every other layer gets the extra rotation. */
 	public static String[] fixedSources = {"sunflare"};

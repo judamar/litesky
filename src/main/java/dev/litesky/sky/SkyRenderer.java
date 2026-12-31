@@ -54,7 +54,7 @@ public final class SkyRenderer {
 				GlStateManager.rotate(-90f, 0f, 1f, 0f);
 				GlStateManager.rotate(world.getCelestialAngle(partialTicks) * 360f, 1f, 0f, 0f);
 				if (LiteSkyConfig.isRotated(l.source)) {
-					// innermost: turns the texture itself, moving its bright core off the rotation axis
+					// innermost: turns the texture itself, so a bright spot can move off the rotation axis
 					GlStateManager.rotate(LiteSkyConfig.rotZ, 0f, 0f, 1f);
 					GlStateManager.rotate(LiteSkyConfig.rotY, 0f, 1f, 0f);
 					GlStateManager.rotate(LiteSkyConfig.rotX, 1f, 0f, 0f);
